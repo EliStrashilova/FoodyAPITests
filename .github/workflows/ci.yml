@@ -1,0 +1,29 @@
+
+name: Foody API Tests
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build and Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore FoodyApiTests.sln
+
+      - name: Build project
+        run: dotnet build FoodyApiTests.sln --no-restore
+
+      - name: Run tests
+        run: dotnet test FoodyApiTests.sln --no-build --verbosity normal
